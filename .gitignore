@@ -10,3 +10,7 @@
 tmp/
 .pnpm-store/
 .vscode/settings.json
+
+# Ignore all from this commit
+*
+!./.gitignore
