@@ -8,6 +8,8 @@ RUN apt-get update -qq && apt-get install -y \
     llvm libncurses5-dev libncursesw5-dev \
     xz-utils tk-dev libffi-dev liblzma-dev \
     autoconf bison libyaml-dev libreadline6-dev libgdbm-dev \
+    ffmpeg \
+    vim \
     && rm -rf /var/lib/apt/lists/* \
     && curl -sS https://starship.rs/install.sh | sh -s -- --yes
 
