@@ -1,0 +1,31 @@
+x-base: &base
+  tty: true
+  env_file: .env.local
+  working_dir: /workspace
+  networks:
+    botfi.localhost: {}
+  volumes: &base_volumes
+    - .devcontainer/.npmrc:/root/.npmrc:ro
+    - .:/workspace
+x-node: &node
+  <<: *base
+  build:
+    context: .
+    dockerfile: .devcontainer/Dockerfile.node22
+
+services:
+  root:
+    <<: *base
+    build:
+      context: .
+      dockerfile: .devcontainer/Dockerfile
+    container_name: playground.botfi.localhost
+    hostname: playground.botfi.localhost
+    volumes:
+      - root-vscode-server:/root/.vscode-server
+      - root-pnpm:/pnpm
+      - .devcontainer/.npmrc:/root/.npmrc:ro
+      - .:/workspace
+volumes:
+  root-vscode-server: {}
+  root-pnpm: {}

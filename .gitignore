@@ -1,0 +1,16 @@
+# local env files
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# misc
+.DS_Store
+*.pem
+tmp/
+.pnpm-store/
+.vscode/settings.json
+
+# Ignore all from this commit
+*
+!./.gitignore
